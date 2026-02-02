@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Snake Multiplayer</title>
+    <style>
+        body { margin: 0; background: #050505; color: white; font-family: sans-serif; overflow: hidden; touch-action: none; }
+        .overlay { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.85); z-index: 100; }
+        .box { background: #111; padding: 40px; border: 2px solid #00ffcc; border-radius: 20px; text-align: center; box-shadow: 0 0 20px #00ffcc; }
+        #deathUI { display: none; }
+        input, button { padding: 15px; margin: 10px; border-radius: 8px; border: none; font-size: 16px; }
+        button { background: #00ffcc; font-weight: bold; cursor: pointer; }
+        #status { position: absolute; top: 20px; width: 100%; text-align: center; color: orange; font-weight: bold; z-index: 50; }
+        canvas { display: none; }
+    </style>
+</head>
+<body>
+    <div id="status">Warte auf Verbindung...</div>
+    <div id="ui" class="overlay">
+        <div class="box">
+            <h1>NEON SNAKE</h1>
+            <input type="text" id="pName" placeholder="Name">
+            <input type="color" id="pColor" value="#00ffcc"><br>
+            <button onclick="join()">SPIEL STARTEN</button>
+        </div>
+    </div>
+    <div id="deathUI" class="overlay">
+        <div class="box" style="border-color: #ff4444;">
+            <h1 style="color: #ff4444;">TOT!</h1>
+            <p>Deine Länge: <span id="finalScore">0</span></p>
+            <button onclick="location.reload()" style="background: #ff4444;">NEUSTART</button>
+        </div>
+    </div>
+    <canvas id="game"></canvas>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
